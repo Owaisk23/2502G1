@@ -82,7 +82,7 @@ let create = async (req, res) => {
     // let addProd = await Product.insertOne(product);
 
     console.log("Request Body:", req.body);
-console.log("Content Type:", req.headers['content-type']);
+    console.log("Content Type:", req.headers['content-type']);
     res.status(201).json({
       message: "Product created successfully",
       product: addProd
@@ -100,10 +100,50 @@ console.log("Content Type:", req.headers['content-type']);
   }
 };
 
+
+
+let addProductWithImage = async (req, res) => {
+  try {
+    console.log(req.file)
+    console.log(req.file.path);
+    let newProduct = new Product({
+      title: req.body.title,
+      description: req.body.description,
+      price: req.body.price,
+      discountedPercentage: req.body.discountedPercentage,
+      rating: req.body.rating,
+      stock: req.body.stock,
+      brand: req.body.brand,
+      category: req.body.category,
+      thumbnail: req.file.path,
+      images: req.file.path
+
+    });
+
+    let addprod = await Product.insertOne(newProduct);
+    if (!addprod) {
+      res.status(404).json({ message: "Failed to add product" });
+    } else {
+
+      res.status(200).json({
+        message: "Product added successfully",
+        product: addprod,
+      })
+    }
+  } catch (error) {
+    console.log(error);
+    res.status(500).json({ message: "Internal server errror" });
+  }
+}
+
+
+
+
 const productController = {
   getProducts,
   // getProductById,
-  create,
+  addProductWithImage,
+  // create,
 }
 
 export default productController;
