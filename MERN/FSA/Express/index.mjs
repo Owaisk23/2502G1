@@ -5,7 +5,7 @@ import path from 'path';
 import fs from 'node:fs';
 import productRouter from './routes/productRoutes.mjs';
 import mongoose from 'mongoose';
-
+import userRouter from './routes/userRoutes.mjs';
 
 const app = express()
 
@@ -15,7 +15,7 @@ app.use(express.urlencoded({ extended: true }));
 
 
 app.use('/products', productRouter);
-
+app.use('/users', userRouter)
 const port = 3000
 
 main().catch(err => console.log(err));
