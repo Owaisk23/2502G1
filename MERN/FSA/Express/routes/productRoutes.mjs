@@ -5,7 +5,8 @@ const productRouter = express.Router();
 
 productRouter
     .get('/', productController.getProducts)
-    .post('/', upload.single('images'), productController.addProductWithImage)
+    // .post('/', upload.single('images'), productController.addProductWithImage)
+    .post('/', upload.array('images'), productController.addProductWithImage)
     // .get('/:id', productController.getProductById)
     // .post('/', productController.create);
 
