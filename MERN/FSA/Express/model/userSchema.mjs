@@ -6,10 +6,10 @@ const userSchema = new Schema({
   email: { type: String, RegExp: /.+\@.+\..+/, required: [true, "email is Required"] },
   password: { type: String, required: [true, "password is Required"] },
   profilePicture: { type: String },
-  role: { type: String, default:"user" },
-  isVerified: {type:Boolean,default:false},
-  isActive: {type:Boolean,default:true},
-  
+  role: { type: String, default: "user" },
+  isVerified: { type: Boolean, default: false },
+  isActive: { type: Boolean, default: true },
+
 });
 const User = mongoose.model("User", userSchema);
 export default User;
