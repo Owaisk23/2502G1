@@ -118,7 +118,8 @@ const auth = async (req, res, next) => {
 const userController={
     index,
     Signup,
-    Login
+    Login,
+    auth
 }
 
 export default userController;
