@@ -6,7 +6,8 @@ const userRouter = express.Router();
 userRouter
     .get('/', userController.index)
     .post('/signup', userController.Signup)
-    .post('/login', userController.Login);
+    .post('/login', userController.Login)
+    .post('/send-email', userController.sendEmail);
 
     
 
